@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Beer Services — Ruiming & reiniging van septische putten | Vlaams-Brabant</title>
+<meta name="description" content="De Beer Services - Professionele ruiming en reiniging van septische putten in Vlaams-Brabant. Snelle service, vaste prijzen, eenvoudig online boeken.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep: #0B2545;
+  --ocean: #13588C;
+  --water: #1E7CB8;
+  --sky: #4DA8DA;
+  --mist: #A2D2FF;
+  --foam: #E8F4FD;
+  --white: #FFFFFF;
+  --warm: #F7FAFC;
+  --sand: #FFF8F0;
+  --accent: #FF8C42;
+  --accent-hover: #E67A30;
+  --text: #1A2B3C;
+  --text-light: #5A7184;
+  --success: #2E9E5A;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 4px 24px rgba(11,37,69,0.08);
+  --shadow-lg: 0 12px 48px rgba(11,37,69,0.12);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: 'DM Serif Display', serif; line-height: 1.2; }
+
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(11,37,69,0.06);
+  transition: var(--transition);
+}
+nav.scrolled { box-shadow: var(--shadow); }
+.nav-inner {
+  max-width: 1140px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none; color: var(--deep);
+}
+.logo-icon {
+  width: 42px; height: 42px; background: linear-gradient(135deg, var(--ocean), var(--sky));
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700; font-size: 18px;
+  box-shadow: 0 2px 8px rgba(19,88,140,0.3);
+}
+.logo-text { font-family: 'DM Serif Display', serif; font-size: 20px; }
+.logo-text span { color: var(--ocean); }
+
+.nav-links { display: flex; gap: 8px; align-items: center; }
+.nav-links a {
+  text-decoration: none; color: var(--text-light); font-size: 15px;
+  font-weight: 500; padding: 8px 16px; border-radius: 8px;
+  transition: var(--transition);
+}
+.nav-links a:hover { color: var(--ocean); background: var(--foam); }
+.nav-links .cta-nav {
+  background: var(--ocean); color: white !important;
+  padding: 10px 20px; border-radius: 50px;
+  box-shadow: 0 2px 12px rgba(19,88,140,0.25);
+}
+.nav-links .cta-nav:hover { background: var(--water); transform: translateY(-1px); }
+
+.hamburger {
+  display: none; background: none; border: none; cursor: pointer;
+  flex-direction: column; gap: 5px; padding: 8px;
+}
+.hamburger span {
+  width: 24px; height: 2px; background: var(--deep);
+  transition: var(--transition); border-radius: 2px;
+}
+
+/* ===== SECTIONS ===== */
+section { display: none; }
+section.active { display: block; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  background: linear-gradient(160deg, var(--deep) 0%, var(--ocean) 50%, var(--water) 100%);
+  position: relative; overflow: hidden; padding-top: 72px;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 20%, rgba(77,168,218,0.3) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(162,210,255,0.15) 0%, transparent 50%);
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 120px;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,60 C200,20 400,90 600,50 C800,10 1000,80 1200,40 L1200,120 L0,120 Z' fill='white'/%3E%3C/svg%3E");
+  background-size: cover;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 640px; color: white;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.12); backdrop-filter: blur(8px);
+  padding: 8px 18px; border-radius: 50px; font-size: 14px;
+  font-weight: 500; margin-bottom: 28px; border: 1px solid rgba(255,255,255,0.15);
+}
+.hero-badge .dot { width: 8px; height: 8px; background: #4AE68A; border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 20px; }
+.hero h1 em { font-style: normal; color: var(--mist); }
+.hero p { font-size: 18px; opacity: 0.85; margin-bottom: 36px; line-height: 1.8; }
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 16px 32px; border-radius: 50px; font-size: 16px;
+  font-weight: 600; text-decoration: none; transition: var(--transition);
+  cursor: pointer; border: none; font-family: inherit;
+}
+.btn-primary {
+  background: var(--accent); color: white;
+  box-shadow: 0 4px 16px rgba(255,140,66,0.35);
+}
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(255,140,66,0.45); }
+.btn-secondary {
+  background: rgba(255,255,255,0.12); color: white;
+  border: 1px solid rgba(255,255,255,0.25);
+  backdrop-filter: blur(8px);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.2); }
+.btn-white { background: white; color: var(--ocean); }
+.btn-white:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.btn-ocean { background: var(--ocean); color: white; box-shadow: 0 4px 16px rgba(19,88,140,0.3); }
+.btn-ocean:hover { background: var(--water); transform: translateY(-2px); }
+
+/* Water drops decoration */
+.water-drops {
+  position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+  z-index: 1; opacity: 0.12;
+}
+.water-drops svg { width: 400px; height: 400px; }
+
+/* ===== TRUST BAR ===== */
+.trust-bar {
+  padding: 48px 0;
+  background: var(--white);
+}
+.trust-items {
+  display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 15px; color: var(--text-light); font-weight: 500;
+}
+.trust-icon {
+  width: 48px; height: 48px; background: var(--foam);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: var(--ocean);
+}
+
+/* ===== FEATURES ===== */
+.features {
+  padding: 80px 0;
+  background: var(--warm);
+}
+.section-header { text-align: center; max-width: 600px; margin: 0 auto 56px; }
+.section-label {
+  display: inline-block; font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px; color: var(--ocean);
+  margin-bottom: 16px;
+}
+.section-header h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 16px; color: var(--deep); }
+.section-header p { color: var(--text-light); font-size: 16px; }
+
+.features-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.feature-card {
+  background: white; padding: 36px; border-radius: var(--radius-lg);
+  border: 1px solid rgba(11,37,69,0.06);
+  transition: var(--transition);
+}
+.feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.feature-emoji { font-size: 36px; margin-bottom: 20px; display: block; }
+.feature-card h3 { font-size: 20px; margin-bottom: 10px; color: var(--deep); }
+.feature-card p { color: var(--text-light); font-size: 15px; }
+
+/* ===== DIENSTEN ===== */
+.diensten-section { padding: 100px 0; background: var(--white); }
+.dienst-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  align-items: center; margin-bottom: 80px;
+}
+.dienst-row:last-child { margin-bottom: 0; }
+.dienst-visual {
+  background: linear-gradient(135deg, var(--foam), var(--mist));
+  border-radius: var(--radius-lg); aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 80px; position: relative; overflow: hidden;
+}
+.dienst-visual::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(19,88,140,0.08));
+}
+.dienst-info h3 { font-size: 28px; margin-bottom: 16px; color: var(--deep); }
+.dienst-info p { color: var(--text-light); margin-bottom: 16px; font-size: 16px; }
+.dienst-checklist { list-style: none; margin-top: 24px; }
+.dienst-checklist li {
+  padding: 8px 0; display: flex; align-items: center; gap: 12px;
+  color: var(--text); font-size: 15px;
+}
+.dienst-checklist li::before {
+  content: '✓'; display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; background: var(--foam); border-radius: 50%;
+  color: var(--ocean); font-weight: 700; font-size: 12px; flex-shrink: 0;
+}
+
+/* ===== PRICING ===== */
+.pricing-section {
+  padding: 100px 0;
+  background: linear-gradient(180deg, var(--warm) 0%, var(--white) 100%);
+}
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px; margin-top: 56px;
+}
+.price-card {
+  background: white; border-radius: var(--radius-lg); padding: 40px 32px;
+  border: 2px solid transparent;
+  transition: var(--transition); text-align: center;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+.price-card.popular {
+  border-color: var(--ocean);
+  transform: scale(1.04);
+}
+.price-card.popular::before {
+  content: 'Meest gekozen'; position: absolute; top: -14px; left: 50%;
+  transform: translateX(-50%); background: var(--ocean); color: white;
+  padding: 6px 20px; border-radius: 50px; font-size: 13px; font-weight: 600;
+}
+.price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.price-card.popular:hover { transform: scale(1.04) translateY(-4px); }
+.price-icon { font-size: 40px; margin-bottom: 16px; }
+.price-card h3 { font-size: 22px; color: var(--deep); margin-bottom: 4px; }
+.price-volume { font-size: 14px; color: var(--text-light); margin-bottom: 24px; }
+.price-amount {
+  font-family: 'DM Serif Display', serif; font-size: 48px;
+  color: var(--ocean); margin-bottom: 4px;
+}
+.price-amount span { font-size: 20px; }
+.price-vat { font-size: 13px; color: var(--text-light); margin-bottom: 24px; }
+.price-features { list-style: none; text-align: left; margin-bottom: 32px; }
+.price-features li {
+  padding: 8px 0; font-size: 14px; color: var(--text-light);
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--foam);
+}
+.price-features li:last-child { border: none; }
+.price-features li::before {
+  content: '✓'; color: var(--success); font-weight: 700;
+}
+.price-card .btn { width: 100%; justify-content: center; }
+
+/* ===== ABOUT ===== */
+.about-section { padding: 100px 0; background: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.about-visual {
+  background: linear-gradient(135deg, var(--deep), var(--ocean));
+  border-radius: var(--radius-lg); aspect-ratio: 1; display: flex;
+  align-items: center; justify-content: center; position: relative;
+  overflow: hidden;
+}
+.about-visual::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(77,168,218,0.3), transparent 60%);
+}
+.about-visual .big-emoji { font-size: 120px; position: relative; z-index: 2; }
+.about-content h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 20px; color: var(--deep); }
+.about-content p { color: var(--text-light); margin-bottom: 16px; font-size: 16px; }
+.about-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--foam);
+}
+.stat { text-align: center; }
+.stat-number { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--ocean); }
+.stat-label { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+
+/* ===== CONTACT / BOOKING ===== */
+.contact-section {
+  padding: 100px 0;
+  background: linear-gradient(180deg, var(--foam) 0%, var(--white) 100%);
+}
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.contact-info h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 20px; color: var(--deep); }
+.contact-info > p { color: var(--text-light); margin-bottom: 32px; font-size: 16px; }
+.contact-detail {
+  display: flex; align-items: center; gap: 16px; padding: 16px 0;
+  border-bottom: 1px solid rgba(11,37,69,0.06);
+}
+.contact-detail-icon {
+  width: 48px; height: 48px; background: white; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+  box-shadow: var(--shadow); flex-shrink: 0;
+}
+.contact-detail-text strong { display: block; font-size: 15px; color: var(--deep); }
+.contact-detail-text span { font-size: 14px; color: var(--text-light); }
+
+.booking-form {
+  background: white; border-radius: var(--radius-lg); padding: 40px;
+  box-shadow: var(--shadow-lg);
+}
+.booking-form h3 { font-size: 22px; margin-bottom: 24px; color: var(--deep); }
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-size: 14px; font-weight: 600;
+  color: var(--deep); margin-bottom: 8px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 14px 16px; border: 2px solid var(--foam);
+  border-radius: var(--radius); font-family: inherit; font-size: 15px;
+  color: var(--text); transition: var(--transition); background: var(--white);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--sky);
+  box-shadow: 0 0 0 4px rgba(77,168,218,0.15);
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-success {
+  display: none; text-align: center; padding: 40px;
+}
+.form-success.show { display: block; }
+.form-success .check {
+  width: 64px; height: 64px; background: var(--foam); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px; font-size: 28px; color: var(--success);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--deep); color: rgba(255,255,255,0.7); padding: 64px 0 32px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-brand .logo-text { color: white; font-size: 22px; }
+.footer-brand p { margin-top: 12px; font-size: 14px; line-height: 1.8; }
+.footer-col h4 {
+  color: white; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; font-weight: 700; margin-bottom: 16px;
+}
+.footer-col a {
+  display: block; color: rgba(255,255,255,0.6); text-decoration: none;
+  font-size: 14px; padding: 4px 0; transition: var(--transition);
+}
+.footer-col a:hover { color: var(--sky); }
+.footer-bottom {
+  padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex; justify-content: space-between; font-size: 13px;
+}
+
+/* ===== MOBILE ===== */
+.mobile-menu {
+  display: none; position: fixed; top: 72px; left: 0; right: 0;
+  background: white; padding: 24px; box-shadow: var(--shadow-lg);
+  z-index: 999; flex-direction: column; gap: 8px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  display: block; padding: 14px 16px; text-decoration: none;
+  color: var(--text); font-weight: 500; border-radius: 8px;
+  font-size: 16px;
+}
+.mobile-menu a:hover { background: var(--foam); }
+.mobile-menu .cta-nav {
+  background: var(--ocean); color: white !important;
+  text-align: center; border-radius: 50px; margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-content { padding: 40px 0; }
+  .hero h1 { font-size: 2rem; }
+  .hero-buttons { flex-direction: column; }
+  .hero-buttons .btn { width: 100%; justify-content: center; }
+  .dienst-row { grid-template-columns: 1fr; gap: 32px; }
+  .dienst-row:nth-child(even) .dienst-visual { order: -1; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+  .price-card.popular { transform: none; }
+  .price-card.popular:hover { transform: translateY(-4px); }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-visual { aspect-ratio: 16/9; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .trust-items { gap: 24px; }
+  .form-row { grid-template-columns: 1fr; }
+  .water-drops { display: none; }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate { animation: fadeUp 0.7s ease forwards; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+/* ===== AREA TAGS ===== */
+.area-tags {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px;
+}
+.area-tag {
+  background: var(--foam); color: var(--ocean); padding: 6px 14px;
+  border-radius: 50px; font-size: 13px; font-weight: 500;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo" onclick="showPage('home')">
+      <div class="logo-icon">DB</div>
+      <div class="logo-text">De Beer <span>Services</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('diensten')">Diensten</a>
+      <a href="#" onclick="showPage('prijzen')">Prijzen</a>
+      <a href="#" onclick="showPage('over-ons')">Over ons</a>
+      <a href="#" class="cta-nav" onclick="showPage('contact')">Boek nu</a>
+    </div>
+    <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home');toggleMobile()">Home</a>
+  <a href="#" onclick="showPage('diensten');toggleMobile()">Diensten</a>
+  <a href="#" onclick="showPage('prijzen');toggleMobile()">Prijzen</a>
+  <a href="#" onclick="showPage('over-ons');toggleMobile()">Over ons</a>
+  <a href="#" class="cta-nav" onclick="showPage('contact');toggleMobile()">Boek nu</a>
+</div>
+
+<!-- ===== HOME ===== -->
+<section id="page-home" class="active">
+
+  <div class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge animate"><span class="dot"></span> Actief in heel Vlaams-Brabant</div>
+        <h1 class="animate delay-1">Uw septische put vakkundig <em>geleegd</em></h1>
+        <p class="animate delay-2">Snel, betrouwbaar en tegen een vaste prijs. De Beer Services zorgt voor een grondige ruiming van uw septische put, zodat u er geen omkijken naar heeft.</p>
+        <div class="hero-buttons animate delay-3">
+          <a href="#" class="btn btn-primary" onclick="showPage('contact')">📅 Afspraak maken</a>
+          <a href="#" class="btn btn-secondary" onclick="showPage('prijzen')">Bekijk onze prijzen →</a>
+        </div>
+      </div>
+    </div>
+    <div class="water-drops">
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="200" r="180" stroke="white" stroke-width="1" opacity="0.3"/>
+        <circle cx="200" cy="200" r="130" stroke="white" stroke-width="1" opacity="0.2"/>
+        <circle cx="200" cy="200" r="80" stroke="white" stroke-width="1" opacity="0.15"/>
+        <path d="M200 40 C200 40 280 140 280 200 C280 244 244 280 200 280 C156 280 120 244 120 200 C120 140 200 40 200 40Z" stroke="white" stroke-width="1.5" opacity="0.25"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-items">
+        <div class="trust-item"><div class="trust-icon">⚡</div> Snelle service</div>
+        <div class="trust-item"><div class="trust-icon">💰</div> Vaste prijzen</div>
+        <div class="trust-item"><div class="trust-icon">📋</div> Ruimattest inbegrepen</div>
+        <div class="trust-item"><div class="trust-icon">🌿</div> Ecologische verwerking</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Waarom De Beer Services?</span>
+        <h2>Vakmanschap waar u op kan rekenen</h2>
+        <p>Wij maken het ledigen van uw septische put eenvoudig, snel en betaalbaar.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-emoji">🕐</span>
+          <h3>Snel geholpen</h3>
+          <p>Boek online en wij komen langs op het afgesproken tijdstip. Geen eindeloos wachten, geen verrassingen.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">💶</span>
+          <h3>Transparante prijzen</h3>
+          <p>Bij ons weet u vooraf wat u betaalt. Vaste prijzen, geen verborgen kosten. Wat u ziet is wat u krijgt.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">🛡️</span>
+          <h3>Professioneel & verzekerd</h3>
+          <p>Wij werken met professioneel materiaal en verwerken alle afval volgens de milieunormen. U ontvangt een officieel attest.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">📍</span>
+          <h3>Heel Vlaams-Brabant</h3>
+          <p>Van Leuven tot Halle, van Tienen tot Vilvoorde. Wij bedienen heel Vlaams-Brabant, snel en betrouwbaar.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">📱</span>
+          <h3>Online boeken</h3>
+          <p>Kies zelf een datum en tijdstip via ons eenvoudige boekingsformulier. Gemakkelijk, snel en 24/7 beschikbaar.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">🤝</span>
+          <h3>Persoonlijke service</h3>
+          <p>Bij ons bent u geen nummer. Wij nemen de tijd voor een persoonlijke aanpak en heldere communicatie.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 80px 0; background: var(--white);">
+    <div class="container" style="text-align: center;">
+      <div class="section-header">
+        <span class="section-label">Werkgebied</span>
+        <h2>Actief in heel Vlaams-Brabant</h2>
+        <p>Wij bedienen onderstaande regio's en hun deelgemeenten.</p>
+      </div>
+      <div class="area-tags" style="justify-content: center; max-width: 700px; margin: 0 auto;">
+        <span class="area-tag">Leuven</span>
+        <span class="area-tag">Kortenberg</span>
+        <span class="area-tag">Tervuren</span>
+        <span class="area-tag">Tienen</span>
+        <span class="area-tag">Aarschot</span>
+        <span class="area-tag">Diest</span>
+        <span class="area-tag">Halle</span>
+        <span class="area-tag">Vilvoorde</span>
+        <span class="area-tag">Zaventem</span>
+        <span class="area-tag">Overijse</span>
+        <span class="area-tag">Bertem</span>
+        <span class="area-tag">Herent</span>
+        <span class="area-tag">Rotselaar</span>
+        <span class="area-tag">Bierbeek</span>
+        <span class="area-tag">Holsbeek</span>
+        <span class="area-tag">Lubbeek</span>
+        <span class="area-tag">Boutersem</span>
+        <span class="area-tag">Oud-Heverlee</span>
+        <span class="area-tag">Haacht</span>
+        <span class="area-tag">Tremelo</span>
+        <span class="area-tag">Zemst</span>
+        <span class="area-tag">Grimbergen</span>
+        <span class="area-tag">Machelen</span>
+      </div>
+      <p style="margin-top: 24px; color: var(--text-light); font-size: 14px;">Uw gemeente niet in de lijst? Neem contact op — wij bekijken graag de mogelijkheden.</p>
+    </div>
+  </div>
+
+  <div style="padding: 80px 0; background: var(--deep); color: white; text-align: center;">
+    <div class="container">
+      <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 16px;">Klaar om uw septische put te laten ledigen?</h2>
+      <p style="opacity: 0.7; margin-bottom: 32px; font-size: 17px;">Maak een afspraak in minder dan 2 minuten.</p>
+      <a href="#" class="btn btn-primary" onclick="showPage('contact')" style="font-size: 18px; padding: 18px 40px;">📅 Maak een afspraak</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== DIENSTEN ===== -->
+<section id="page-diensten">
+  <div style="height: 72px;"></div>
+  <div class="diensten-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Onze diensten</span>
+        <h2>Professionele ruiming van septische putten</h2>
+        <p>Wij zijn gespecialiseerd in één ding — en dat doen we uitstekend.</p>
+      </div>
+
+      <div class="dienst-row">
+        <div class="dienst-visual">🚛</div>
+        <div class="dienst-info">
+          <h3>Septische put ledigen</h3>
+          <p>Onze gespecialiseerde vrachtwagen komt ter plaatse en zuigt uw septische put volledig leeg. Snel, proper en zonder rommel.</p>
+          <p>Het volledige proces duurt gemiddeld 15 tot 30 minuten, afhankelijk van het volume en de bereikbaarheid van uw put.</p>
+          <ul class="dienst-checklist">
+            <li>Volledige lediging van de put</li>
+            <li>Controle op goede werking</li>
+            <li>Afvoer en verwerking volgens milieunormen</li>
+            <li>Officieel ruimattest na elke ruiming</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dienst-row">
+        <div class="dienst-info">
+          <h3>Wanneer laten ruimen?</h3>
+          <p>Herken de signalen dat uw septische put toe is aan een lediging:</p>
+          <ul class="dienst-checklist">
+            <li>Onaangename geuren in huis of tuin</li>
+            <li>Traag doorlopend toilet of afvoer</li>
+            <li>Borrelende geluiden in de leidingen</li>
+            <li>Meer dan 2 jaar geleden geruimd</li>
+            <li>Zichtbaar hoog waterpeil in de put</li>
+          </ul>
+          <p style="margin-top: 20px;">Twijfelt u? Neem gerust contact op — wij adviseren u graag vrijblijvend.</p>
+        </div>
+        <div class="dienst-visual">🔍</div>
+      </div>
+
+      <div class="dienst-row">
+        <div class="dienst-visual">♻️</div>
+        <div class="dienst-info">
+          <h3>Ecologische verwerking</h3>
+          <p>Alle afvalstoffen worden afgevoerd naar erkende verwerkingscentra. U ontvangt na elke ruiming een officieel attest als bewijs van correcte verwerking.</p>
+          <ul class="dienst-checklist">
+            <li>Erkend door de bevoegde milieu-instanties</li>
+            <li>Verwerking conform alle Vlaamse milieunormen</li>
+            <li>Ruimattest bij elke interventie</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRIJZEN ===== -->
+<section id="page-prijzen">
+  <div style="height: 72px;"></div>
+  <div class="pricing-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Onze prijzen</span>
+        <h2>Eerlijke, vaste prijzen</h2>
+        <p>Geen verrassingen achteraf. Kies het formaat van uw put en u weet meteen wat u betaalt.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-icon">🏠</div>
+          <h3>Klein</h3>
+          <div class="price-volume">Tot 2.000 liter</div>
+          <div class="price-amount"><span>€</span>125</div>
+          <div class="price-vat">incl. 21% btw</div>
+          <ul class="price-features">
+            <li>Volledige lediging</li>
+            <li>Verplaatsing inbegrepen</li>
+            <li>Afvoer & verwerking</li>
+            <li>Ruimattest</li>
+          </ul>
+          <a href="#" class="btn btn-ocean" onclick="showPage('contact')">Boek nu</a>
+        </div>
+
+        <div class="price-card popular">
+          <div class="price-icon">🏡</div>
+          <h3>Standaard</h3>
+          <div class="price-volume">2.000 – 4.000 liter</div>
+          <div class="price-amount"><span>€</span>175</div>
+          <div class="price-vat">incl. 21% btw</div>
+          <ul class="price-features">
+            <li>Volledige lediging</li>
+            <li>Verplaatsing inbegrepen</li>
+            <li>Afvoer & verwerking</li>
+            <li>Ruimattest</li>
+          </ul>
+          <a href="#" class="btn btn-primary" onclick="showPage('contact')">Boek nu</a>
+        </div>
+
+        <div class="price-card">
+          <div class="price-icon">🏢</div>
+          <h3>Groot</h3>
+          <div class="price-volume">4.000 – 6.000 liter</div>
+          <div class="price-amount"><span>€</span>250</div>
+          <div class="price-vat">incl. 21% btw</div>
+          <ul class="price-features">
+            <li>Volledige lediging</li>
+            <li>Verplaatsing inbegrepen</li>
+            <li>Afvoer & verwerking</li>
+            <li>Ruimattest</li>
+          </ul>
+          <a href="#" class="btn btn-ocean" onclick="showPage('contact')">Boek nu</a>
+        </div>
+
+        <div class="price-card">
+          <div class="price-icon">🏭</div>
+          <h3>Op maat</h3>
+          <div class="price-volume">Meer dan 6.000 liter</div>
+          <div class="price-amount" style="font-size: 28px; padding: 10px 0;">Op aanvraag</div>
+          <div class="price-vat">Neem contact op voor een offerte</div>
+          <ul class="price-features">
+            <li>Volledige lediging</li>
+            <li>Verplaatsing inbegrepen</li>
+            <li>Afvoer & verwerking</li>
+            <li>Ruimattest</li>
+          </ul>
+          <a href="#" class="btn btn-ocean" onclick="showPage('contact')">Offerte aanvragen</a>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 48px; padding: 32px; background: var(--foam); border-radius: var(--radius-lg);">
+        <p style="color: var(--text-light); font-size: 15px;">
+          <strong style="color: var(--deep);">💡 Goed om te weten:</strong> Alle prijzen zijn inclusief verplaatsing binnen Vlaams-Brabant, volledige afvoer en verwerking van het afval, én een officieel ruimattest. Moeilijk bereikbare putten of extra werkzaamheden kunnen een meerprijs met zich meebrengen — wij communiceren dit altijd vooraf.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OVER ONS ===== -->
+<section id="page-over-ons">
+  <div style="height: 72px;"></div>
+  <div class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="big-emoji">🚛</div>
+        </div>
+        <div class="about-content">
+          <span class="section-label">Over ons</span>
+          <h2>De Beer Services — Uw partner voor een zorgeloze septische put</h2>
+          <p>Bij De Beer Services geloven we dat het onderhoud van uw septische put geen kopzorgen hoeft te geven. Daarom maken wij het u zo eenvoudig mogelijk: boek online, wij komen langs, en u heeft er geen omkijken meer naar.</p>
+          <p>Wij zijn actief in heel Vlaams-Brabant en staan bekend om onze betrouwbare service, eerlijke prijzen en persoonlijke aanpak. Elke klant is uniek, en zo behandelen wij u ook.</p>
+          <p>Ons afval wordt steeds afgevoerd naar erkende verwerkingscentra, conform alle Vlaamse milieunormen. Na elke interventie ontvangt u een officieel ruimattest.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Tevredenheid</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">Vaste</div>
+              <div class="stat-label">Prijzen</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">24u</div>
+              <div class="stat-label">Reactietijd</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT / BOEKEN ===== -->
+<section id="page-contact">
+  <div style="height: 72px;"></div>
+  <div class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="section-label">Contact & boeken</span>
+          <h2>Plan uw afspraak</h2>
+          <p>Vul het formulier in en kies een datum die u past. Wij bevestigen uw afspraak zo snel mogelijk.</p>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div class="contact-detail-text">
+              <strong>Telefoon</strong>
+              <span>+32 XXX XX XX XX</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">✉️</div>
+            <div class="contact-detail-text">
+              <strong>E-mail</strong>
+              <span>info@debeerservices.be</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div class="contact-detail-text">
+              <strong>Werkgebied</strong>
+              <span>Heel Vlaams-Brabant</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🕐</div>
+            <div class="contact-detail-text">
+              <strong>Bereikbaar</strong>
+              <span>Ma – Vr: 8:00 – 17:30 | Za: 8:00 – 12:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-form" id="bookingForm">
+          <h3>📅 Online boeken</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Voornaam *</label>
+              <input type="text" id="fname" placeholder="Jan" required>
+            </div>
+            <div class="form-group">
+              <label for="lname">Achternaam *</label>
+              <input type="text" id="lname" placeholder="Peeters" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Telefoon *</label>
+              <input type="tel" id="phone" placeholder="+32 4XX XX XX XX" required>
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" placeholder="jan@voorbeeld.be" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="address">Adres (straat + nummer, gemeente) *</label>
+            <input type="text" id="address" placeholder="Kerkstraat 12, 3000 Leuven" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="putsize">Formaat septische put</label>
+              <select id="putsize">
+                <option value="klein">Klein (tot 2.000L) — €125</option>
+                <option value="standaard" selected>Standaard (2.000-4.000L) — €175</option>
+                <option value="groot">Groot (4.000-6.000L) — €250</option>
+                <option value="opmaat">Groter dan 6.000L — Op aanvraag</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="date">Gewenste datum *</label>
+              <input type="date" id="date" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="notes">Opmerkingen (optioneel)</label>
+            <textarea id="notes" placeholder="Bijv. bereikbaarheid, locatie van de put, ..."></textarea>
+          </div>
+          <button class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 17px;" onclick="submitBooking()">
+            ✅ Afspraak bevestigen
+          </button>
+        </div>
+
+        <div class="form-success" id="formSuccess" style="grid-column: 2;">
+          <div class="check">✓</div>
+          <h3 style="color: var(--deep); margin-bottom: 8px;">Bedankt voor uw boeking!</h3>
+          <p style="color: var(--text-light);">Wij nemen zo snel mogelijk contact met u op om uw afspraak te bevestigen.</p>
+          <a href="#" class="btn btn-ocean" style="margin-top: 24px;" onclick="resetForm()">Nieuwe afspraak</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">De Beer <span style="color: var(--sky);">Services</span></div>
+        <p>Professionele ruiming en reiniging van septische putten in Vlaams-Brabant. Snel, betrouwbaar en tegen een eerlijke prijs.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigatie</h4>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('diensten')">Diensten</a>
+        <a href="#" onclick="showPage('prijzen')">Prijzen</a>
+        <a href="#" onclick="showPage('over-ons')">Over ons</a>
+        <a href="#" onclick="showPage('contact')">Contact & Boeken</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+32XXXXXXXXX">+32 XXX XX XX XX</a>
+        <a href="mailto:info@debeerservices.be">info@debeerservices.be</a>
+        <a href="#">Vlaams-Brabant, België</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 De Beer Services. Alle rechten voorbehouden.</span>
+      <span>Ruiming & reiniging van septische putten</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Page routing
+function showPage(page) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  
+  // Update nav active states
+  document.querySelectorAll('.nav-links a:not(.cta-nav)').forEach(a => a.style.color = '');
+}
+
+// Mobile menu
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Set minimum date to today
+document.addEventListener('DOMContentLoaded', () => {
+  const dateInput = document.getElementById('date');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  }
+});
+
+// Form submission
+function submitBooking() {
+  const fname = document.getElementById('fname').value;
+  const lname = document.getElementById('lname').value;
+  const phone = document.getElementById('phone').value;
+  const email = document.getElementById('email').value;
+  const address = document.getElementById('address').value;
+  const date = document.getElementById('date').value;
+
+  if (!fname || !lname || !phone || !email || !address || !date) {
+    alert('Gelieve alle verplichte velden in te vullen.');
+    return;
+  }
+
+  document.getElementById('bookingForm').style.display = 'none';
+  document.getElementById('formSuccess').classList.add('show');
+}
+
+function resetForm() {
+  document.getElementById('bookingForm').style.display = 'block';
+  document.getElementById('formSuccess').classList.remove('show');
+  document.querySelectorAll('#bookingForm input, #bookingForm textarea').forEach(el => el.value = '');
+}
+</script>
+
+</body>
+</html>
